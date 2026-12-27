@@ -1,10 +1,13 @@
 import { createClient } from "@supabase/supabase-js";
 import { sendPushNotification } from "@/lib/webpush";
 
-// Vercel injects: Authorization: Bearer <CRON_SECRET> on every cron invocation.
+// The scheduler (Supabase pg_cron) sends: Authorization: Bearer <CRON_SECRET>.
 function isAuthorized(request) {
+  const secret = process.env.CRON_SECRET;
+  // Without this guard, an unset CRON_SECRET would accept "Bearer undefined".
+  if (!secret) return false;
   const header = request.headers.get("authorization") ?? "";
-  return header === `Bearer ${process.env.CRON_SECRET}`;
+  return header === `Bearer ${secret}`;
 }
 
 export async function GET(request) {
