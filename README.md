@@ -105,7 +105,7 @@ To set up the database, run `supabase/schema.sql` in the Supabase SQL editor of 
 
 Only the two Supabase variables are needed to run the app; without one of the other groups, just that feature won't work.
 
-**Push cron backstop:** `GET /api/push/cron` sends the "rest is over" push for timers whose page was closed. It must be called by a scheduler (e.g. Vercel Cron, or an external cron service) with the header `Authorization: Bearer <CRON_SECRET>`, ideally every minute.
+**Push cron backstop:** `GET /api/push/cron` sends the "rest is over" push for timers whose page was closed. It is called every minute by a `pg_cron` job inside Supabase (`push-timer-backstop`), which reads the secret from Supabase Vault (`cron_secret`) and sends `Authorization: Bearer <CRON_SECRET>`. (Vercel Cron isn't used because the Hobby plan only allows daily schedules.) The Vault value and `CRON_SECRET` in Vercel must match.
 
 ### Scripts
 
