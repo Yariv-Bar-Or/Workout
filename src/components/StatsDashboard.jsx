@@ -88,7 +88,7 @@ export default function StatsDashboard({ user, onBack }) {
             <div style={{ color: "#888", fontSize: 11, fontWeight: 700, textTransform: "uppercase", marginTop: 8 }}>נפח כולל</div>
             <div style={{ color: "#f0ede8", fontSize: 28, fontWeight: 900, marginTop: 4 }}>
               {totalVolume(volumeFilter).toLocaleString("he-IL")}
-              <span style={{ fontSize: 14, color: "#666", fontWeight: 400, marginRight: 4 }}>ק"ג</span>
+              <span style={{ fontSize: 14, color: "#666", fontWeight: 400, marginRight: 4 }}>{'ק"ג'}</span>
             </div>
             <div style={{
               display: "flex", gap: 6, marginTop: 14,
@@ -125,7 +125,7 @@ export default function StatsDashboard({ user, onBack }) {
                 <div style={{ textAlign: "left" }}>
                   <div style={{ color: "#ff6b35", fontWeight: 800, fontSize: 18 }}>
                     {pr.bestWeight}
-                    <span style={{ fontSize: 12, color: "#666", fontWeight: 400, marginRight: 2 }}>ק"ג</span>
+                    <span style={{ fontSize: 12, color: "#666", fontWeight: 400, marginRight: 2 }}>{'ק"ג'}</span>
                   </div>
                   {pr.bestReps != null && (
                     <div style={{ color: "#888", fontSize: 12 }}>× {pr.bestReps} חזרות</div>

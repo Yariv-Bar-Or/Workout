@@ -116,7 +116,7 @@ export function IOSInstallBanner() {
         <span> בסרגל Safari</span>
         <br />
         <span>← גלול ← </span>
-        <strong style={{ color: "#f0ede8" }}>"הוסף למסך הבית"</strong>
+        <strong style={{ color: "#f0ede8" }}>{'"הוסף למסך הבית"'}</strong>
       </div>
     </div>
   );
